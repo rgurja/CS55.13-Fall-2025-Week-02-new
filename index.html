@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, " />
+  <title>CS55.13 Fall 2025 Week 2 new</title>
+  <!-- load react and react-dom from CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <!-- load babel to convert jsx to js -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <h1>Which device/Item is good for learning code?</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // React component
+    function App() {
+      const [data, setData] = React.useState(null);
+
+      // Fetch JSON data from server
+      React.useEffect(() => {
+        fetch("/data")
+          .then((res) => res.json())
+          .then((json) => setData(json))
+          .catch((err) => console.error("Error fetching data:", err));
+      }, []);
+
+      return (
+        <div>
+          <h2>List from best to fair  and give a rate:</h2>
+          {data ? (
+            <ul>
+              {data.items.map((item, index) => (
+                <li key={index}>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>Loading...</p>
+          )}
+        </div>
+      );
+    }
+
+    // Render App
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
